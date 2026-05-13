@@ -1,0 +1,24 @@
+{
+  "name": "UX/UI Schedule — ภูฟ้า",
+  "short_name": "UX Schedule",
+  "description": "ตาราง 3 เดือน สู่ UX/UI Designer",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0c0c0f",
+  "theme_color": "#8b7cf8",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

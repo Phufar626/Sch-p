@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ตาราง 3 เดือน สู่ UX/UI Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8b7cf8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="UX Schedule">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --bg: #0c0c0f;
+  --surface: #131317;
+  --surface2: #1a1a1f;
+  --border: #252530;
+  --accent: #8b7cf8;
+  --text: #e6e6f0;
+  --muted: #72728a;
+  --c-sleep: #4a4a72;
+  --c-ux: #8b7cf8;
+  --c-law: #f8c46a;
+  --c-body: #6af8c2;
+  --c-piano: #f86a9e;
+  --c-meal: #f8946a;
+  --c-read: #6ab6f8;
+  --c-work: #a8f86a;
+  --c-buffer: #3a3a4e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Sarabun', sans-serif; font-size: 15px; line-height: 1.65; }
+
+.hero {
+  padding: 52px 20px 36px; text-align: center; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(139,124,248,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5.5vw, 44px);
+  background: linear-gradient(140deg, #fff 20%, var(--accent) 80%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 10px;
+}
+.hero-sub { color: var(--muted); font-size: 14px; max-width: 480px; margin: 0 auto; }
+.pill {
+  display: inline-block; margin-top: 16px;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 18px; font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px; color: var(--accent); letter-spacing: 1.5px;
+}
+
+.tabs-wrap { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); }
+.tabs { display: flex; overflow-x: auto; scrollbar-width: none; max-width: 900px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1; min-width: 110px; padding: 13px 8px; text-align: center; cursor: pointer;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap;
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: 'Sarabun', sans-serif;
+}
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(139,124,248,0.05); }
+.tab:hover:not(.active) { color: var(--text); }
+
+.section { display: none; padding: 28px 16px 60px; max-width: 900px; margin: 0 auto; }
+.section.active { display: block; }
+.sec-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  letter-spacing: 2.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 18px;
+}
+
+.legend {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 24px;
+  padding: 14px 16px; background: var(--surface); border-radius: 10px; border: 1px solid var(--border);
+}
+.leg { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+.schedule { display: flex; flex-direction: column; gap: 2px; }
+.blk { display: flex; align-items: stretch; border-radius: 7px; overflow: hidden; min-height: 46px; transition: transform 0.15s; }
+.blk:hover { transform: translateX(4px); }
+.blk-time {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted);
+  padding: 0 10px; min-width: 86px; display: flex; align-items: center;
+  background: var(--surface); border-right: 1px solid var(--border);
+  flex-shrink: 0; letter-spacing: 0.2px;
+}
+.blk-body {
+  flex: 1; padding: 10px 14px; display: flex; flex-direction: column;
+  justify-content: center; gap: 2px; background: var(--surface2); border-left: 3px solid var(--border);
+}
+.blk-name { font-weight: 600; font-size: 14px; }
+.blk-note { font-size: 12px; color: var(--muted); font-weight: 300; }
+.blk-dur {
+  margin-left: auto; align-self: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  padding: 2px 9px; border-radius: 999px; flex-shrink: 0; margin-right: 4px; opacity: 0.65;
+}
+
+.t-sleep .blk-body { border-left-color: var(--c-sleep); background: rgba(74,74,114,0.14); }
+.t-ux    .blk-body { border-left-color: var(--c-ux);    background: rgba(139,124,248,0.1); }
+.t-law   .blk-body { border-left-color: var(--c-law);   background: rgba(248,196,106,0.08); }
+.t-body  .blk-body { border-left-color: var(--c-body);  background: rgba(106,248,194,0.08); }
+.t-piano .blk-body { border-left-color: var(--c-piano); background: rgba(248,106,158,0.08); }
+.t-meal  .blk-body { border-left-color: var(--c-meal);  background: rgba(248,148,106,0.1); }
+.t-read  .blk-body { border-left-color: var(--c-read);  background: rgba(106,182,248,0.08); }
+.t-work  .blk-body { border-left-color: var(--c-work);  background: rgba(168,248,106,0.07); }
+.t-buffer .blk-body { border-left-color: var(--c-buffer); background: rgba(58,58,78,0.5); }
+.t-free  .blk-body { border-left-color: #2a2a36; background: rgba(42,42,54,0.6); }
+.t-buffer .blk-name { font-weight: 400; font-size: 13px; color: var(--muted); font-style: italic; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+.info-box {
+  margin-top: 22px; padding: 16px 18px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 13.5px;
+}
+.info-box.purple { border-color: rgba(139,124,248,0.3); background: rgba(139,124,248,0.07); }
+.info-box.amber  { border-color: rgba(248,196,106,0.3); background: rgba(248,196,106,0.07); }
+.info-box.teal   { border-color: rgba(106,248,194,0.3); background: rgba(106,248,194,0.07); }
+.info-box h4 { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.info-box ul { padding-left: 16px; color: var(--muted); }
+.info-box li { margin-bottom: 5px; }
+.info-box li strong { color: var(--text); }
+
+/* roadmap */
+.month-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+.month-header { padding: 16px 20px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--border); }
+.month-num { font-family: 'IBM Plex Mono', monospace; font-size: 28px; font-weight: 600; color: var(--accent); line-height: 1; min-width: 32px; }
+.month-info h3 { font-size: 16px; font-weight: 700; }
+.month-info p { font-size: 13px; color: var(--muted); }
+.month-body { padding: 16px 20px; }
+.week-row { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: flex-start; }
+.week-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent); min-width: 60px; padding-top: 2px; flex-shrink: 0; }
+.week-tasks { flex: 1; font-size: 13.5px; color: var(--muted); min-width: 0; }
+.week-tasks strong { color: var(--text); display: block; margin-bottom: 2px; }
+.skill-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.skill-tag { padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--surface2); color: var(--muted); }
+.skill-tag.ux   { border-color: rgba(139,124,248,0.4); color: var(--c-ux); background: rgba(139,124,248,0.08); }
+.skill-tag.tool { border-color: rgba(106,248,194,0.4); color: var(--c-body); background: rgba(106,248,194,0.08); }
+.skill-tag.out  { border-color: rgba(248,148,106,0.4); color: var(--c-meal); background: rgba(248,148,106,0.08); }
+
+/* principles */
+.p-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 8px; }
+.p-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.p-icon { font-size: 22px; margin-bottom: 8px; }
+.p-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+.p-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.p-src { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--accent); margin-top: 8px; opacity: 0.7; }
+
+@media (max-width: 480px) {
+  .blk-time { min-width: 72px; font-size: 10px; padding: 0 6px; }
+  .blk-name { font-size: 13px; }
+  .blk-dur { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>3 Months to UX/UI</h1>
+  <p class="hero-sub">ตารางบริหารเวลาสำหรับภูฟ้า — นักกฎหมาย ✕ นักออกแบบ</p>
+  <div class="pill">TIME-BLOCKED · BUFFER-READY</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('home',this)">🏠 วันอยู่บ้าน</button>
+    <button class="tab" onclick="showTab('work06',this)">🌅 งาน 06:00</button>
+    <button class="tab" onclick="showTab('work09',this)">☕ งาน 09:30</button>
+    <button class="tab" onclick="showTab('roadmap',this)">🗺 Roadmap</button>
+    <button class="tab" onclick="showTab('principles',this)">💡 หลักการ</button>
+  </div>
+</div>
+
+<!-- ── วันอยู่บ้าน ── -->
+<div id="tab-home" class="section active">
+  <p class="sec-label">วันอยู่บ้าน / ไม่ไป Part-time</p>
+  <div class="legend">
+    <div class="leg"><div class="dot" style="background:var(--c-sleep)"></div>นอน/ตื่น</div>
+    <div class="leg"><div class="dot" style="background:var(--c-ux)"></div>UX/UI</div>
+    <div class="leg"><div class="dot" style="background:var(--c-law)"></div>กฎหมาย</div>
+    <div class="leg"><div class="dot" style="background:var(--c-body)"></div>ออกกำลังกาย</div>
+    <div class="leg"><div class="dot" style="background:var(--c-piano)"></div>Piano</div>
+    <div class="leg"><div class="dot" style="background:var(--c-meal)"></div>อาหาร</div>
+    <div class="leg"><div class="dot" style="background:var(--c-read)"></div>อ่านหนังสือ</div>
+    <div class="leg"><div class="dot" style="background:var(--c-buffer)"></div>Buffer / พัก</div>
+  </div>
+
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><span style="color:var(--c-ux)">●</span> <strong style="color:var(--text)">วัน UX/UI</strong> (สลับกับวันกฎหมายทีละวัน)</p>
+  <div class="schedule">
+    <div class="blk t-sleep"><div class="blk-time">04:00–04:15</div><div class="blk-body"><div class="blk-name">ตื่นนอน · ล้างหน้า · ดื่มน้ำ</div><div class="blk-note">ไม่เปิดโทรศัพท์ 15 นาทีแรก</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">04:15–04:45</div><div class="blk-body"><div class="blk-name">🌅 เตรียม + ทานอาหารเช้า</div><div class="blk-note">มื้อแรกของวัน — สำคัญสำหรับการเพิ่มมวลกล้ามเนื้อ</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">30 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">04:45–05:00</div><div class="blk-body"><div class="blk-name">⏳ Buffer — จัดเก็บจาน / เตรียมโต๊ะทำงาน</div><div class="blk-note">ดูดซับถ้าเช้าช้ากว่ากำหนด</div></div></div>
+    <div class="blk t-ux"><div class="blk-time">05:00–07:00</div><div class="blk-body"><div class="blk-name">🎨 UX/UI — Deep Work Block 1</div><div class="blk-note">เรียน Future Skill + จดโน้ต · ใช้ Pomodoro 50/10</div></div><span class="blk-dur" style="color:var(--c-ux);border:1px solid rgba(139,124,248,0.3)">2 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">07:00–07:15</div><div class="blk-body"><div class="blk-name">⏳ Buffer — transition · ลุกยืด · พักตา</div><div class="blk-note">ถ้า block เกิน → หยุดตอนนี้เสมอ ไม่ฝืน</div></div></div>
+    <div class="blk t-body"><div class="blk-time">07:15–08:30</div><div class="blk-body"><div class="blk-name">🏋️ ออกกำลังกาย</div><div class="blk-note">1–1:15 ชม. ตามโปรแกรม</div></div><span class="blk-dur" style="color:var(--c-body);border:1px solid rgba(106,248,194,0.3)">~75 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">08:30–09:00</div><div class="blk-body"><div class="blk-name">⏳ Buffer — อาบน้ำ + เปลี่ยนชุด</div><div class="blk-note">15 นาทีสำรองถ้าออกกำลังกายนานกว่าแผน</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">09:00–09:30</div><div class="blk-body"><div class="blk-name">🍳 มื้อ Post-workout</div><div class="blk-note">โปรตีนสูง — ช่วง anabolic window หลังออกกำลังกาย</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">30 นาที</span></div>
+    <div class="blk t-ux"><div class="blk-time">09:30–11:00</div><div class="blk-body"><div class="blk-name">🎨 UX/UI — Deep Work Block 2</div><div class="blk-note">Figma practice / ทำ workshop / case study</div></div><span class="blk-dur" style="color:var(--c-ux);border:1px solid rgba(139,124,248,0.3)">1.5 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">11:00–11:20</div><div class="blk-body"><div class="blk-name">⏳ Buffer / Flex กลางวัน</div><div class="blk-note">งานที่ค้างจาก block ก่อน หรือพักเดิน 5 นาที</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">11:20–12:00</div><div class="blk-body"><div class="blk-name">🍱 เตรียม + ทานอาหารกลางวัน</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">40 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">12:00–12:15</div><div class="blk-body"><div class="blk-name">⏳ Buffer — ล้างจาน + พักตากลางวัน</div></div></div>
+    <div class="blk t-piano"><div class="blk-time">12:15–13:15</div><div class="blk-body"><div class="blk-name">🎹 Piano</div><div class="blk-note">45–60 นาทีตามโปรแกรม — หลังพักสมองช่วงบ่ายสั้นๆ</div></div><span class="blk-dur" style="color:var(--c-piano);border:1px solid rgba(248,106,158,0.3)">~1 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">13:15–13:30</div><div class="blk-body"><div class="blk-name">⏳ Buffer + ของว่างบ่าย</div><div class="blk-note">snack เพิ่มแคลอรี่ — มื้อเสริมสำหรับเพิ่มน้ำหนัก</div></div></div>
+    <div class="blk t-read"><div class="blk-time">13:30–14:30</div><div class="blk-body"><div class="blk-name">📖 อ่านหนังสือ</div><div class="blk-note">วัน UX → หนังสือ UX Design · วันกฎหมาย → ตำรากฎหมาย</div></div><span class="blk-dur" style="color:var(--c-read);border:1px solid rgba(106,182,248,0.3)">1 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">14:30–15:00</div><div class="blk-body"><div class="blk-name">⏳ Flex Block ยาว — งานบ้าน / admin / ตอบข้อความ</div><div class="blk-note">ซักผ้า จัดห้อง ฯลฯ หรือดูดซับงานที่ค้างจากช่วงก่อน</div></div></div>
+    <div class="blk t-ux"><div class="blk-time">15:00–16:15</div><div class="blk-body"><div class="blk-name">🎨 UX/UI — Review + สรุปวัน</div><div class="blk-note">ทบทวนสิ่งที่เรียน · เขียน reflection · ต่อยอด portfolio</div></div><span class="blk-dur" style="color:var(--c-ux);border:1px solid rgba(139,124,248,0.3)">1.25 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">16:15–16:30</div><div class="blk-body"><div class="blk-name">⏳ Buffer — พักตา / ออกไปยืดกล้ามข้างนอก</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">16:30–16:45</div><div class="blk-body"><div class="blk-name">🥛 ของว่างเย็น</div><div class="blk-note">มื้อเสริมที่ 4 — เป้าหมายเพิ่มน้ำหนัก</div></div></div>
+    <div class="blk t-free"><div class="blk-time">16:45–18:00</div><div class="blk-body"><div class="blk-name">🌿 เวลาอิสระ / Recharge</div><div class="blk-note">ดูหนัง / เดิน / พักผ่อน — ห้ามทำงานหรือเรียน</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">18:00–19:00</div><div class="blk-body"><div class="blk-name">🍽 เตรียม + ทานอาหารเย็น</div><div class="blk-note">1 ชม. รวมเตรียมและทาน — มื้อที่ใหญ่ที่สุด</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">1 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">19:00–19:20</div><div class="blk-body"><div class="blk-name">⏳ Buffer — ล้างจาน / จัดครัว</div></div></div>
+    <div class="blk t-free"><div class="blk-time">19:20–21:00</div><div class="blk-body"><div class="blk-name">📱 เวลาส่วนตัว / Social / Passive learning</div><div class="blk-note">ดู YouTube UX / community / พักผ่อนอย่างแท้จริง</div></div></div>
+    <div class="blk t-sleep"><div class="blk-time">21:00–21:30</div><div class="blk-body"><div class="blk-name">🌙 Wind-down routine</div><div class="blk-note">ลดหน้าจอสว่าง / เตรียมมื้อเช้าคืนนี้สำหรับพรุ่งนี้</div></div></div>
+    <div class="blk t-sleep"><div class="blk-time">21:30–04:00</div><div class="blk-body"><div class="blk-name">😴 นอนหลับ</div><div class="blk-note">6.5 ชม. — เพียงพอสำหรับ recovery + muscle growth</div></div></div>
+  </div>
+
+  <hr class="divider">
+  <p style="font-size:13px;color:var(--muted);margin-bottom:10px;"><span style="color:var(--c-law)">●</span> <strong style="color:var(--text)">วันกฎหมาย</strong> — โครงสร้างเหมือนกัน เปลี่ยนแค่ 3 block นี้</p>
+  <div class="schedule">
+    <div class="blk t-law"><div class="blk-time">05:00–07:00</div><div class="blk-body"><div class="blk-name">⚖️ กฎหมาย — Deep Work Block 1</div><div class="blk-note">อ่านตำรา / ทำข้อสอบเก่า / สรุปย่อ · Pomodoro 50/10</div></div><span class="blk-dur" style="color:var(--c-law);border:1px solid rgba(248,196,106,0.3)">2 ชม.</span></div>
+    <div class="blk t-law"><div class="blk-time">09:30–11:00</div><div class="blk-body"><div class="blk-name">⚖️ กฎหมาย — Block 2</div><div class="blk-note">ทบทวน / Mind map / เขียนสรุป</div></div><span class="blk-dur" style="color:var(--c-law);border:1px solid rgba(248,196,106,0.3)">1.5 ชม.</span></div>
+    <div class="blk t-law"><div class="blk-time">15:00–16:15</div><div class="blk-body"><div class="blk-name">⚖️ กฎหมาย — Review</div><div class="blk-note">ทบทวนเนื้อหาวัน / เตรียม outline วันพรุ่งนี้</div></div><span class="blk-dur" style="color:var(--c-law);border:1px solid rgba(248,196,106,0.3)">1.25 ชม.</span></div>
+  </div>
+
+  <div class="info-box purple">
+    <h4>💡 สมาธิที่บ้าน — 3 วิธีที่ได้ผลจริง</h4>
+    <ul>
+      <li><strong>Noise-cancelling headphone + lo-fi playlist</strong> — สร้าง "bubble" สมาธิโดยไม่ต้องออกนอกบ้าน</li>
+      <li><strong>ห้องสมุดมหาวิทยาลัย ช่วงเช้า</strong> — เงียบ ไม่คนเยอะ เหมาะกับ Deep Work block สาย</li>
+      <li><strong>Pomodoro 50/10 แทน 25/5</strong> — เพราะ session ยาว 2 ชม. ต้องการ rhythm ที่ต่อเนื่องกว่า</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── งาน 06:00 ── -->
+<div id="tab-work06" class="section">
+  <p class="sec-label">วันไป Part-time — ออก 06:00 · กลับบ้าน ~18:00</p>
+  <div class="schedule">
+    <div class="blk t-sleep"><div class="blk-time">04:00–04:15</div><div class="blk-body"><div class="blk-name">ตื่นนอน · ล้างหน้า · ดื่มน้ำ</div></div></div>
+    <div class="blk t-body"><div class="blk-time">04:15–05:20</div><div class="blk-body"><div class="blk-name">🏋️ ออกกำลังกาย (เช้า)</div><div class="blk-note">จัดไว้เช้าเพราะวันนี้ต้องออกไปทำงาน</div></div><span class="blk-dur" style="color:var(--c-body);border:1px solid rgba(106,248,194,0.3)">~65 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">05:20–05:45</div><div class="blk-body"><div class="blk-name">⏳ Buffer — อาบน้ำ + เตรียมตัว</div><div class="blk-note">10 นาทีสำรองถ้าออกกำลังกายนานกว่ากำหนด</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">05:45–06:00</div><div class="blk-body"><div class="blk-name">🌅 ทานอาหารเช้า (quick meal)</div><div class="blk-note">เตรียมไว้คืนก่อน — ประหยัดเวลา 15 นาที</div></div></div>
+    <div class="blk t-work"><div class="blk-time">06:00–18:00</div><div class="blk-body"><div class="blk-name">💼 Part-time + เดินทาง</div><div class="blk-note">ระหว่างเดินทาง: ฟัง UX podcast · สังเกต UI ของแอปที่ใช้ · จดใน Notes</div></div><span class="blk-dur" style="color:var(--c-work);border:1px solid rgba(168,248,106,0.3)">ทั้งวัน</span></div>
+    <div class="blk t-buffer"><div class="blk-time">18:00–18:30</div><div class="blk-body"><div class="blk-name">⏳ Buffer — เปลี่ยนเสื้อผ้า · หายใจ · debrief</div><div class="blk-note">ห้ามเปิดเนื้อหาเรียนทันที — ร่างกายต้องการ transition time</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">18:30–19:30</div><div class="blk-body"><div class="blk-name">🍽 เตรียม + ทานอาหารเย็น</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">1 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">19:30–19:45</div><div class="blk-body"><div class="blk-name">⏳ Buffer — ล้างจาน</div></div></div>
+    <div class="blk t-piano"><div class="blk-time">19:45–20:30</div><div class="blk-body"><div class="blk-name">🎹 Piano (ถ้าไม่เหนื่อยเกินไป)</div><div class="blk-note">ถ้าเหนื่อย → งดได้ เลื่อนทดแทนวันอยู่บ้าน</div></div><span class="blk-dur" style="color:var(--c-piano);border:1px solid rgba(248,106,158,0.3)">~45 นาที</span></div>
+    <div class="blk t-sleep"><div class="blk-time">20:30–21:00</div><div class="blk-body"><div class="blk-name">🌙 Wind-down + เตรียมตัวนอน</div><div class="blk-note">เตรียมอาหารเช้าคืนนี้ถ้าพรุ่งนี้ต้องออกเร็ว</div></div></div>
+    <div class="blk t-sleep"><div class="blk-time">21:00–04:00</div><div class="blk-body"><div class="blk-name">😴 นอนหลับ</div><div class="blk-note">7 ชม. — วันทำงานต้องนอนเต็ม</div></div></div>
+  </div>
+  <div class="info-box teal">
+    <h4>🎧 Passive Learning ระหว่างเดินทาง</h4>
+    <ul>
+      <li><strong>Podcast:</strong> Design Better · UX Podcast · The Design of Business</li>
+      <li><strong>Observation habit:</strong> สังเกต UI ของแอปที่ใช้ระหว่างวัน → จด pain point ใน Notes</li>
+      <li><strong>Save ไว้อ่านทีหลัง:</strong> ใช้ Pocket หรือ Notion บันทึก article ระหว่างนั่งรถ</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── งาน 09:30 ── -->
+<div id="tab-work09" class="section">
+  <p class="sec-label">วันไป Part-time — ออก 09:30 · กลับบ้าน ~21:00</p>
+  <div class="schedule">
+    <div class="blk t-sleep"><div class="blk-time">04:00–04:15</div><div class="blk-body"><div class="blk-name">ตื่นนอน · ล้างหน้า · ดื่มน้ำ</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">04:15–04:45</div><div class="blk-body"><div class="blk-name">🌅 เตรียม + ทานอาหารเช้า</div></div><span class="blk-dur" style="color:var(--c-meal);border:1px solid rgba(248,148,106,0.3)">30 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">04:45–05:00</div><div class="blk-body"><div class="blk-name">⏳ Buffer — เตรียมโต๊ะ</div></div></div>
+    <div class="blk t-ux"><div class="blk-time">05:00–07:00</div><div class="blk-body"><div class="blk-name">🎨 UX/UI หรือ ⚖️ กฎหมาย — Deep Work</div><div class="blk-note">ตามรอบสลับวัน — ช่วงสมองสดที่สุด ทำก่อนออกไป</div></div><span class="blk-dur" style="color:var(--c-ux);border:1px solid rgba(139,124,248,0.3)">2 ชม.</span></div>
+    <div class="blk t-buffer"><div class="blk-time">07:00–07:15</div><div class="blk-body"><div class="blk-name">⏳ Buffer — จดสรุปสั้นๆ · พักตา</div><div class="blk-note">เขียน 3 bullet สิ่งที่เรียนได้วันนี้ก่อนเลิก block</div></div></div>
+    <div class="blk t-body"><div class="blk-time">07:15–08:30</div><div class="blk-body"><div class="blk-name">🏋️ ออกกำลังกาย</div><div class="blk-note">ยังทันออก 09:30 — ออกกำลังกายตามปกติได้เลย</div></div><span class="blk-dur" style="color:var(--c-body);border:1px solid rgba(106,248,194,0.3)">~75 นาที</span></div>
+    <div class="blk t-buffer"><div class="blk-time">08:30–09:00</div><div class="blk-body"><div class="blk-name">⏳ Buffer — อาบน้ำ + เตรียมตัว</div><div class="blk-note">10 นาทีสำรองสำหรับเก็บของ/เตรียมกระเป๋า</div></div></div>
+    <div class="blk t-meal"><div class="blk-time">09:00–09:25</div><div class="blk-body"><div class="blk-name">🍳 มื้อ Post-workout (quick)</div></div></div>
+    <div class="blk t-work"><div class="blk-time">09:30–21:00</div><div class="blk-body"><div class="blk-name">💼 Part-time + เดินทาง</div><div class="blk-note">ระหว่างเดินทาง: ฟัง podcast · observe UI · จด insight</div></div><span class="blk-dur" style="color:var(--c-work);border:1px solid rgba(168,248,106,0.3)">ทั้งวัน</span></div>
+    <div class="blk t-buffer"><div class="blk-time">21:00–21:20</div><div class="blk-body"><div class="blk-name">⏳ Buffer — เปลี่ยนเสื้อผ้า · Wind-down</div><div class="blk-note">วันนี้กลับดึก — ไม่บังคับเรียนหรือทำกิจกรรมใดเพิ่ม</div></div></div>
+    <div class="blk t-sleep"><div class="blk-time">21:20–21:30</div><div class="blk-body"><div class="blk-name">🌙 เตรียมตัวนอน</div></div></div>
+    <div class="blk t-sleep"><div class="blk-time">21:30–04:00</div><div class="blk-body"><div class="blk-name">😴 นอนหลับ</div><div class="blk-note">6.5 ชม. — วันกลับดึกให้ sleep เป็น priority หลัก</div></div></div>
+  </div>
+  <div class="info-box amber">
+    <h4>⚠️ วันออก 09:30 กลับ 21:00 — สิ่งสำคัญ</h4>
+    <ul>
+      <li>วันนี้ได้เรียนแค่ <strong>Deep Work เช้า 2 ชม.</strong> — เพียงพอ ไม่ต้องชดเชยเพิ่ม</li>
+      <li><strong>ห้ามเรียนหลังกลับบ้าน</strong> — เหนื่อยแล้ว คุณภาพต่ำมาก เสียเวลาเปล่า</li>
+      <li>Piano งดวันนี้ได้ → ทดแทนในวันอยู่บ้านถัดไป</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── Roadmap ── -->
+<div id="tab-roadmap" class="section">
+  <p class="sec-label">UX/UI Roadmap — 3 เดือน</p>
+
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-num">01</div>
+      <div class="month-info"><h3>Foundation — รู้จักก่อน ทำทีหลัง</h3><p>ทฤษฎี + เครื่องมือ + เริ่มฝึกตามืด UX</p></div>
+    </div>
+    <div class="month-body">
+      <div class="week-row"><div class="week-label">Week 1</div><div class="week-tasks"><strong>UX Fundamentals</strong>Design Thinking 5 ขั้นตอน, Empathy Map, User Journey — อ่าน + จดโน้ต + ทำ diagram</div></div>
+      <div class="week-row"><div class="week-label">Week 2</div><div class="week-tasks"><strong>User Research Basics</strong>Interview techniques, Competitor Analysis (ต่อยอดจาก health app ที่มีอยู่), Affinity Diagram</div></div>
+      <div class="week-row"><div class="week-label">Week 3</div><div class="week-tasks"><strong>Figma เริ่มต้น</strong>Frame, Auto Layout, Component basics — ทำตาม tutorial แล้ว remake เอง</div></div>
+      <div class="week-row"><div class="week-label">Week 4</div><div class="week-tasks"><strong>Mini Project #1</strong>Wireframe health app (จาก desk research ที่มีอยู่แล้ว) — Low-fidelity ใน Figma</div></div>
+      <div class="skill-grid">
+        <div class="skill-tag ux">Design Thinking</div>
+        <div class="skill-tag ux">User Research</div>
+        <div class="skill-tag tool">Figma Basics</div>
+        <div class="skill-tag out">Wireframe #1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-num">02</div>
+      <div class="month-info"><h3>Build — ทำจริง ล้มจริง เรียนจริง</h3><p>UI Design + Prototype + Feedback loop</p></div>
+    </div>
+    <div class="month-body">
+      <div class="week-row"><div class="week-label">Week 5</div><div class="week-tasks"><strong>UI Design Principles</strong>Typography, Color Theory, Grid System, 8px grid — อ่าน Refactoring UI ควบคู่</div></div>
+      <div class="week-row"><div class="week-label">Week 6</div><div class="week-tasks"><strong>High-Fidelity UI</strong>ยกระดับ Wireframe เดือนก่อน → Hi-fi design พร้อม Design System เบื้องต้น</div></div>
+      <div class="week-row"><div class="week-label">Week 7</div><div class="week-tasks"><strong>Prototyping + Usability Test</strong>Clickable prototype, ทดสอบกับคน 3–5 คน (เพื่อน/ครอบครัว), จด insight</div></div>
+      <div class="week-row"><div class="week-label">Week 8</div><div class="week-tasks"><strong>Iteration + Case Study Draft</strong>แก้ design จาก feedback, เริ่มเขียน case study แรกใน Notion</div></div>
+      <div class="skill-grid">
+        <div class="skill-tag ux">UI Principles</div>
+        <div class="skill-tag tool">Figma Advanced</div>
+        <div class="skill-tag ux">Usability Testing</div>
+        <div class="skill-tag out">Case Study #1</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="month-card">
+    <div class="month-header">
+      <div class="month-num">03</div>
+      <div class="month-info"><h3>Polish — Portfolio + Network + ก้าวถัดไป</h3><p>Portfolio จริง + เริ่มเข้าหาวงการ</p></div>
+    </div>
+    <div class="month-body">
+      <div class="week-row"><div class="week-label">Week 9</div><div class="week-tasks"><strong>Mini Project #2 (เลือกเอง)</strong>เลือก app ที่รู้สึกว่าใช้ยาก → Redesign 1 feature — แสดงกระบวนการคิดครบ</div></div>
+      <div class="week-row"><div class="week-label">Week 10</div><div class="week-tasks"><strong>Portfolio Website / Behance</strong>2 case studies + about page — เน้น "ทำไม" มากกว่า "ทำอะไร"</div></div>
+      <div class="week-row"><div class="week-label">Week 11</div><div class="week-tasks"><strong>Networking + Community</strong>ส่ง portfolio ให้ designer 1–2 คนดู, เข้า UX community ไทย, comment งานคนอื่น</div></div>
+      <div class="week-row"><div class="week-label">Week 12</div><div class="week-tasks"><strong>Review + Plan Month 4</strong>ทบทวน 3 เดือน — จุดแข็ง/อ่อน — วางแผน internship / freelance / เรียนต่อ</div></div>
+      <div class="skill-grid">
+        <div class="skill-tag out">Portfolio</div>
+        <div class="skill-tag ux">Case Study ×2</div>
+        <div class="skill-tag out">Networking</div>
+        <div class="skill-tag tool">Behance / Notion</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box teal">
+    <h4>📚 หนังสือประกอบ 3 เดือน (จากรายการที่แนะนำไว้)</h4>
+    <ul>
+      <li><strong>เดือน 1:</strong> Don't Make Me Think + The Design of Everyday Things</li>
+      <li><strong>เดือน 2:</strong> 100 Things Every Designer Needs to Know About People</li>
+      <li><strong>เดือน 3:</strong> Refactoring UI + Just Enough Research</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ── หลักการ ── -->
+<div id="tab-principles" class="section">
+  <p class="sec-label">หลักการบริหารเวลาที่ใช้ในตารางนี้</p>
+  <div class="p-grid">
+    <div class="p-card">
+      <div class="p-icon">🧱</div>
+      <h4>Time Blocking</h4>
+      <p>จัดสรรเวลาให้งานแต่ละประเภทเป็น block ชัดเจน ไม่ปล่อยให้งานหนึ่งล้ำเวลางานอื่น</p>
+      <div class="p-src">Cal Newport — Deep Work</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">⏳</div>
+      <h4>Buffer Time</h4>
+      <p>ใส่เวลา 5–30 นาทีหลังทุก session สำคัญ — รองรับการดีเลย์โดยไม่ทำให้ทั้งวันพัง</p>
+      <div class="p-src">Greg McKeown — Essentialism</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">🌅</div>
+      <h4>Biological Prime Time</h4>
+      <p>วาง Deep Work ไว้ช่วงเช้า 05:00–07:00 ที่สมองสดและสมาธิดีที่สุด ก่อนสิ่งรบกวนของวันเริ่ม</p>
+      <div class="p-src">Sam Carpenter — Work the System</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">🔄</div>
+      <h4>Alternating Days</h4>
+      <p>สลับ UX/UI กับกฎหมายทีละวัน — ป้องกัน cognitive overload และเพิ่ม spaced repetition ให้ทั้งสองวิชา</p>
+      <div class="p-src">Barbara Oakley — A Mind for Numbers</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">🎯</div>
+      <h4>MIT — Most Important Task</h4>
+      <p>Deep Work block เช้าคือ MIT ของวัน ทำก่อนเสมอ แม้วันจะพังตอนบ่าย ก็ยังได้งานที่สำคัญที่สุดแล้ว</p>
+      <div class="p-src">Mark Forster — Do It Tomorrow</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">🌿</div>
+      <h4>Mandatory Recovery</h4>
+      <p>ช่วง 16:45–18:00 และ 19:20–21:00 เป็นเวลา "ห้ามทำงาน" — สมองต้องการ consolidation เพื่อจดจำสิ่งที่เรียน</p>
+      <div class="p-src">Alex Pang — Rest</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">🍽</div>
+      <h4>Nutrient Timing</h4>
+      <p>วางมื้ออาหาร 4–5 ครั้ง/วัน สำหรับเป้าหมายเพิ่มกล้ามเนื้อ ไม่ปล่อยให้ร่างกายหิวนานเกิน 3–4 ชั่วโมง</p>
+      <div class="p-src">Muscle Building Nutrition</div>
+    </div>
+    <div class="p-card">
+      <div class="p-icon">📱</div>
+      <h4>Passive Learning</h4>
+      <p>วันทำงานใช้เวลาเดินทางเรียนแบบ passive (podcast, อ่าน) แทน active — รักษาพลังงานและป้องกัน burnout</p>
+      <div class="p-src">Learning Design Principle</div>
+    </div>
+  </div>
+
+  <div class="info-box amber" style="margin-top:24px;">
+    <h4>⚠️ 3 กฎที่ต้องไม่ทำลาย</h4>
+    <ul>
+      <li><strong>ห้ามยัดงานลง Buffer Time</strong> — ถ้า block ทำเสร็จตรงเวลาแล้ว buffer ว่าง = พักจริงๆ</li>
+      <li><strong>ห้ามเรียนหลังกลับจากงานดึก</strong> — คุณภาพต่ำ ทำลายสุขภาพ ไม่คุ้มเลย</li>
+      <li><strong>ถ้าพลาด block → จด แล้ว move on</strong> — ไม่ยกยอดสะสม เพราะ backlog ทำให้เลิกทำตารางได้</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+function showTab(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Register Service Worker for offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(() => console.log('SW registered'))
+      .catch(() => console.log('SW registration failed'));
+  });
+}
+</script>
+</body>
+</html>
