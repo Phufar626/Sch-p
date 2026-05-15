@@ -30,6 +30,7 @@
   --c-read: #6ab6f8;
   --c-work: #a8f86a;
   --c-buffer: #3a3a4e;
+  --c-free: #4a4a5e;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--bg); color: var(--text); font-family: 'Sarabun', sans-serif; font-size: 15px; line-height: 1.65; }
@@ -156,6 +157,129 @@ body { background: var(--bg); color: var(--text); font-family: 'Sarabun', sans-s
 .p-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
 .p-src { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--accent); margin-top: 8px; opacity: 0.7; }
 
+/* ── NOW TAB ── */
+.now-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-bottom: 14px;
+}
+.now-time-display {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 42px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.now-date {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 24px;
+}
+.now-current-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.now-current-block {
+  border-radius: 12px;
+  padding: 18px 18px;
+  margin-bottom: 12px;
+  border-left: 4px solid var(--accent);
+  background: rgba(139,124,248,0.1);
+  position: relative;
+  overflow: hidden;
+}
+.now-current-name {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.now-current-time {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.now-progress-wrap {
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.now-progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+.now-progress-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+.now-next-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+.now-next-block {
+  border-radius: 10px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--border);
+  background: var(--surface2);
+  margin-bottom: 8px;
+}
+.now-next-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.now-next-time { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+.now-daytype {
+  text-align: center;
+  padding: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.now-daytype strong { color: var(--text); }
+.now-select-wrap {
+  display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.now-select-btn {
+  flex: 1; min-width: 100px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--muted);
+  font-size: 13px;
+  font-family: 'Sarabun', sans-serif;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+.now-select-btn.active {
+  border-color: var(--accent);
+  background: rgba(139,124,248,0.12);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 @media (max-width: 480px) {
   .blk-time { min-width: 72px; font-size: 10px; padding: 0 6px; }
   .blk-name { font-size: 13px; }
@@ -173,12 +297,18 @@ body { background: var(--bg); color: var(--text); font-family: 'Sarabun', sans-s
 
 <div class="tabs-wrap">
   <div class="tabs">
-    <button class="tab active" onclick="showTab('home',this)">🏠 วันอยู่บ้าน</button>
+    <button class="tab active" onclick="showTab('now',this)">⚡ ตอนนี้</button>
+    <button class="tab" onclick="showTab('home',this)">🏠 วันอยู่บ้าน</button>
     <button class="tab" onclick="showTab('work06',this)">🌅 งาน 06:00</button>
     <button class="tab" onclick="showTab('work09',this)">☕ งาน 09:30</button>
     <button class="tab" onclick="showTab('roadmap',this)">🗺 Roadmap</button>
     <button class="tab" onclick="showTab('principles',this)">💡 หลักการ</button>
   </div>
+</div>
+
+<!-- ── ตอนนี้ (NOW) ── -->
+<div id="tab-now" class="section active">
+  <div id="now-wrap"></div>
 </div>
 
 <!-- ── วันอยู่บ้าน ── -->
@@ -431,6 +561,169 @@ body { background: var(--bg); color: var(--text); font-family: 'Sarabun', sans-s
 </div>
 
 <script>
+// ── SCHEDULE DATA ──
+const SCHEDULES = {
+  home: [
+    { start:'04:00', end:'04:15', name:'ตื่นนอน · ล้างหน้า · ดื่มน้ำ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'04:15', end:'04:45', name:'🌅 เตรียม + ทานอาหารเช้า', emoji:'🍳', color:'var(--c-meal)' },
+    { start:'04:45', end:'05:00', name:'⏳ Buffer — จัดเก็บ / เตรียมโต๊ะ', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'05:00', end:'07:00', name:'🎨 UX/UI — Deep Work Block 1', emoji:'🎨', color:'var(--c-ux)' },
+    { start:'07:00', end:'07:15', name:'⏳ Buffer — พักตา / ยืด', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'07:15', end:'08:30', name:'🏋️ ออกกำลังกาย', emoji:'🏋️', color:'var(--c-body)' },
+    { start:'08:30', end:'09:00', name:'⏳ Buffer — อาบน้ำ + เปลี่ยนชุด', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'09:00', end:'09:30', name:'🍳 มื้อ Post-workout', emoji:'🍳', color:'var(--c-meal)' },
+    { start:'09:30', end:'11:00', name:'🎨 UX/UI — Deep Work Block 2', emoji:'🎨', color:'var(--c-ux)' },
+    { start:'11:00', end:'11:20', name:'⏳ Buffer / Flex กลางวัน', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'11:20', end:'12:00', name:'🍱 เตรียม + ทานอาหารกลางวัน', emoji:'🍱', color:'var(--c-meal)' },
+    { start:'12:00', end:'12:15', name:'⏳ Buffer — ล้างจาน / พักตา', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'12:15', end:'13:15', name:'🎹 Piano', emoji:'🎹', color:'var(--c-piano)' },
+    { start:'13:15', end:'13:30', name:'⏳ Buffer + ของว่างบ่าย', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'13:30', end:'14:30', name:'📖 อ่านหนังสือ', emoji:'📖', color:'var(--c-read)' },
+    { start:'14:30', end:'15:00', name:'⏳ Flex Block — งานบ้าน / admin', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'15:00', end:'16:15', name:'🎨 UX/UI — Review + สรุปวัน', emoji:'🎨', color:'var(--c-ux)' },
+    { start:'16:15', end:'16:30', name:'⏳ Buffer — พักตา / ยืดกล้าม', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'16:30', end:'16:45', name:'🥛 ของว่างเย็น', emoji:'🥛', color:'var(--c-meal)' },
+    { start:'16:45', end:'18:00', name:'🌿 เวลาอิสระ / Recharge', emoji:'🌿', color:'var(--c-free)' },
+    { start:'18:00', end:'19:00', name:'🍽 เตรียม + ทานอาหารเย็น', emoji:'🍽', color:'var(--c-meal)' },
+    { start:'19:00', end:'19:20', name:'⏳ Buffer — ล้างจาน / จัดครัว', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'19:20', end:'21:00', name:'📱 เวลาส่วนตัว / Passive learning', emoji:'📱', color:'var(--c-free)' },
+    { start:'21:00', end:'21:30', name:'🌙 Wind-down routine', emoji:'🌙', color:'var(--c-sleep)' },
+    { start:'21:30', end:'24:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'00:00', end:'04:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+  ],
+  work06: [
+    { start:'04:00', end:'04:15', name:'ตื่นนอน · ล้างหน้า · ดื่มน้ำ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'04:15', end:'05:20', name:'🏋️ ออกกำลังกาย (เช้า)', emoji:'🏋️', color:'var(--c-body)' },
+    { start:'05:20', end:'05:45', name:'⏳ Buffer — อาบน้ำ + เตรียมตัว', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'05:45', end:'06:00', name:'🌅 ทานอาหารเช้า (quick)', emoji:'🍳', color:'var(--c-meal)' },
+    { start:'06:00', end:'18:00', name:'💼 Part-time + เดินทาง', emoji:'💼', color:'var(--c-work)' },
+    { start:'18:00', end:'18:30', name:'⏳ Buffer — เปลี่ยนชุด / debrief', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'18:30', end:'19:30', name:'🍽 เตรียม + ทานอาหารเย็น', emoji:'🍽', color:'var(--c-meal)' },
+    { start:'19:30', end:'19:45', name:'⏳ Buffer — ล้างจาน', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'19:45', end:'20:30', name:'🎹 Piano (ถ้าไม่เหนื่อยเกินไป)', emoji:'🎹', color:'var(--c-piano)' },
+    { start:'20:30', end:'21:00', name:'🌙 Wind-down + เตรียมตัวนอน', emoji:'🌙', color:'var(--c-sleep)' },
+    { start:'21:00', end:'24:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'00:00', end:'04:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+  ],
+  work09: [
+    { start:'04:00', end:'04:15', name:'ตื่นนอน · ล้างหน้า · ดื่มน้ำ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'04:15', end:'04:45', name:'🌅 เตรียม + ทานอาหารเช้า', emoji:'🍳', color:'var(--c-meal)' },
+    { start:'04:45', end:'05:00', name:'⏳ Buffer — เตรียมโต๊ะ', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'05:00', end:'07:00', name:'🎨 UX/UI หรือ ⚖️ กฎหมาย — Deep Work', emoji:'🎨', color:'var(--c-ux)' },
+    { start:'07:00', end:'07:15', name:'⏳ Buffer — จดสรุป / พักตา', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'07:15', end:'08:30', name:'🏋️ ออกกำลังกาย', emoji:'🏋️', color:'var(--c-body)' },
+    { start:'08:30', end:'09:00', name:'⏳ Buffer — อาบน้ำ + เตรียมตัว', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'09:00', end:'09:25', name:'🍳 มื้อ Post-workout (quick)', emoji:'🍳', color:'var(--c-meal)' },
+    { start:'09:30', end:'21:00', name:'💼 Part-time + เดินทาง', emoji:'💼', color:'var(--c-work)' },
+    { start:'21:00', end:'21:20', name:'⏳ Buffer — เปลี่ยนชุด / Wind-down', emoji:'⏳', color:'var(--c-buffer)' },
+    { start:'21:20', end:'21:30', name:'🌙 เตรียมตัวนอน', emoji:'🌙', color:'var(--c-sleep)' },
+    { start:'21:30', end:'24:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+    { start:'00:00', end:'04:00', name:'😴 นอนหลับ', emoji:'😴', color:'var(--c-sleep)' },
+  ]
+};
+
+const DAY_TYPE_LABELS = {
+  home: '🏠 วันอยู่บ้าน',
+  work06: '🌅 วันทำงาน — ออก 06:00',
+  work09: '☕ วันทำงาน — ออก 09:30'
+};
+
+let currentDayType = localStorage.getItem('dayType') || 'home';
+
+function toMinutes(t) {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+}
+
+function padZ(n) { return String(n).padStart(2, '0'); }
+
+function fmtTime(t) {
+  // t is "HH:MM" or "24:00"
+  if (t === '24:00') return '00:00';
+  return t;
+}
+
+function getCurrentBlock(schedule) {
+  const now = new Date();
+  const mins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+  for (let i = 0; i < schedule.length; i++) {
+    let s = toMinutes(schedule[i].start);
+    let e = toMinutes(schedule[i].end === '24:00' ? '23:59' : schedule[i].end);
+    if (e === toMinutes('23:59')) e = 1440;
+    if (mins >= s && mins < e) return i;
+  }
+  return 0;
+}
+
+function setDayType(type) {
+  currentDayType = type;
+  localStorage.setItem('dayType', type);
+  document.querySelectorAll('.now-select-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('btn-' + type);
+  if (btn) btn.classList.add('active');
+  renderNow();
+}
+
+function renderNow() {
+  const schedule = SCHEDULES[currentDayType];
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const mins = h * 60 + m + s / 60;
+
+  const days = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  const months = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const dateStr = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543}`;
+  const timeStr = `${padZ(h)}:${padZ(m)}:${padZ(s)}`;
+
+  const idx = getCurrentBlock(schedule);
+  const cur = schedule[idx];
+  const nxt = schedule[(idx + 1) % schedule.length];
+
+  const startM = toMinutes(cur.start);
+  let endM = toMinutes(cur.end === '24:00' ? '23:59' : cur.end);
+  if (endM <= startM) endM += 1440;
+  const totalDur = endM - startM;
+  const elapsed = mins - startM < 0 ? mins - startM + 1440 : mins - startM;
+  const pct = Math.min(100, Math.max(0, (elapsed / totalDur) * 100));
+  const remaining = Math.ceil(endM - mins < 0 ? endM - mins + 1440 : endM - mins);
+  const remH = Math.floor(remaining / 60);
+  const remM = remaining % 60;
+  const remStr = remH > 0 ? `${remH} ชม. ${remM} นาที` : `${remM} นาที`;
+
+  document.getElementById('now-wrap').innerHTML = `
+    <div class="now-card">
+      <div class="now-time-display">${timeStr}</div>
+      <div class="now-date">${dateStr}</div>
+
+      <div class="now-select-wrap">
+        <button class="now-select-btn ${currentDayType==='home'?'active':''}" id="btn-home" onclick="setDayType('home')">🏠 อยู่บ้าน</button>
+        <button class="now-select-btn ${currentDayType==='work06'?'active':''}" id="btn-work06" onclick="setDayType('work06')">🌅 งาน 06:00</button>
+        <button class="now-select-btn ${currentDayType==='work09'?'active':''}" id="btn-work09" onclick="setDayType('work09')">☕ งาน 09:30</button>
+      </div>
+
+      <div class="now-current-label">กำลังทำอยู่ตอนนี้</div>
+      <div class="now-current-block" style="border-left-color:${cur.color}; background:${cur.color}22;">
+        <div class="now-current-name">${cur.name}</div>
+        <div class="now-current-time">${fmtTime(cur.start)} – ${fmtTime(cur.end)}</div>
+        <div class="now-progress-wrap">
+          <div class="now-progress-bar" style="width:${pct.toFixed(1)}%; background:${cur.color};"></div>
+        </div>
+        <div class="now-progress-text">
+          <span>ผ่านไป ${pct.toFixed(0)}%</span>
+          <span>เหลืออีก ${remStr}</span>
+        </div>
+      </div>
+
+      <div class="now-next-label">กิจกรรมถัดไป</div>
+      <div class="now-next-block" style="border-left-color:${nxt.color};">
+        <div class="now-next-name">${nxt.name}</div>
+        <div class="now-next-time">${fmtTime(nxt.start)} – ${fmtTime(nxt.end)}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ── TAB SWITCHING ──
 function showTab(name, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -438,6 +731,10 @@ function showTab(name, btn) {
   btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// ── INIT ──
+renderNow();
+setInterval(renderNow, 1000);
 
 // Register Service Worker for offline support
 if ('serviceWorker' in navigator) {
